@@ -1,9 +1,9 @@
 // Links de afiliado do Compara Whey (comissão para o site, sem custo extra para quem compra).
 // Mercado Livre: produtos da página https://www.mercadolivre.com.br/social/ferreiradasilvaalex61
 //          (8 primeiros) + 22 gerados no Gerador de links em 21/10/2026 (preço da busca do ML no dia).
-// Shopee: links gerados no painel de afiliados (Oferta de produto) em 20/10/2026. O preço é o que o
-//          painel mostra no anúncio, que é o da variação mais barata: aparece como "a partir de"
-//          e não entra no cálculo do menor preço.
+// Shopee: links gerados no painel de afiliados (Oferta de produto) em 20/10/2026. O preço vem da API
+//          de afiliados (coleta_shopee.py, no repo de dados). Anúncio com faixa de preço aparece
+//          como "a partir de" e não entra no cálculo do menor preço.
 //
 // Cada loja: { loja, link (link de afiliado), url (página do produto), embalagem (g), historico }
 // O link fica fixo aqui; a rotina diária só atualiza o preço (precos.json, campo "lojas").
@@ -84,39 +84,38 @@ window.AFILIADOS = {
   });
 })();
 
-// Shopee: { id: [link, embalagem do anúncio em g, preço "a partir de" visto no painel em 20/10/2026] }
+// Shopee: { id: [link, embalagem do anúncio em g] }; o preço vem do precos.json (campo "lojas")
 (function () {
   var SHOPEE = {
-    "vitafor-isofort": ["https://s.shopee.com.br/4VdjDnOUgt", 900, 319.99],
-    "vitafor-whey-fort-3w": ["https://s.shopee.com.br/gR0f6ubEb", 900, 224.99],
-    "growth-isolado": ["https://s.shopee.com.br/3B8LdP5xLk", 1000, 420.94],
-    "growth-zero-lactose": ["https://s.shopee.com.br/LoAGCPKrE", 1000, 159.90],
-    "growth-medium": ["https://s.shopee.com.br/3g4cEKLRdj", 1000, 142.00],
-    "max-100-whey": ["https://s.shopee.com.br/1qcy2ywon6", 900, 196.90],
-    "max-top-whey-3w": ["https://s.shopee.com.br/4VdjDsdrnB", 900, 269.99],
-    "max-iso-whey": ["https://s.shopee.com.br/9pfFZjE1Mi", 900, 359.26],
-    "on-gold-standard": ["https://s.shopee.com.br/30ovR9eVVw", 907, 319.90],
-    "probiotica-pure-whey": ["https://s.shopee.com.br/7AeUOqSAU7", 900, 158.33],
-    "probiotica-3w": ["https://s.shopee.com.br/1qcy34lfCG", 900, 259.89],
-    "probiotica-iso-pro": ["https://s.shopee.com.br/1gJXqjvuDi", 900, 328.99],
-    "dux-concentrado": ["https://s.shopee.com.br/50Zzot0LIM", 900, 229.89],
-    "dux-isolado": ["https://s.shopee.com.br/30ovRETcW5", 900, 386.99],
-    "dux-hidrolisado": ["https://s.shopee.com.br/3qO2QkDeWT", 900, 499.00],
-    "atlhetica-best-whey": ["https://s.shopee.com.br/AKbWAjIpP8", 900, 235.90],
-    "atlhetica-best-whey-iso": ["https://s.shopee.com.br/6L5NPNgr6f", 900, 419.33],
-    "new-millen-whey-100": ["https://s.shopee.com.br/3g4cEVd8Zc", 900, 169.90],
-    "integralmedica-100-pure": ["https://s.shopee.com.br/3B8Ldbiy3o", 900, 189.99],
-    "integralmedica-iso-triple-zero": ["https://s.shopee.com.br/1qcy3Ba6b9", 900, 389.99],
-    "black-skull-whey-hd": ["https://s.shopee.com.br/4VdjE541XD", 900, 139.00],
-    "essential-hi-whey": ["https://s.shopee.com.br/80DbOYTUP0", 375, 297.99],
-    "essential-cacao-whey": ["https://s.shopee.com.br/6VOnbnv3rD", 420, 297.00],
-    "adaptogen-tasty-iso": ["https://s.shopee.com.br/7fakzzXjwP", 912, 417.90],
-    "adaptogen-tasty-whey-3w": ["https://s.shopee.com.br/20wOFaX7Es", 900, 230.99],
-    "under-labz-crush": ["https://s.shopee.com.br/5VWGQ3niIt", 900, 143.99],
-    "under-labz-iso-hydro": ["https://s.shopee.com.br/50Zzp92occ", 907, 259.99]
+    "vitafor-isofort": ["https://s.shopee.com.br/4VdjDnOUgt", 900],
+    "vitafor-whey-fort-3w": ["https://s.shopee.com.br/gR0f6ubEb", 900],
+    "growth-isolado": ["https://s.shopee.com.br/3B8LdP5xLk", 1000],
+    "growth-zero-lactose": ["https://s.shopee.com.br/LoAGCPKrE", 1000],
+    "growth-medium": ["https://s.shopee.com.br/3g4cEKLRdj", 1000],
+    "max-100-whey": ["https://s.shopee.com.br/1qcy2ywon6", 900],
+    "max-top-whey-3w": ["https://s.shopee.com.br/4VdjDsdrnB", 900],
+    "max-iso-whey": ["https://s.shopee.com.br/9pfFZjE1Mi", 900],
+    "on-gold-standard": ["https://s.shopee.com.br/30ovR9eVVw", 907],
+    "probiotica-pure-whey": ["https://s.shopee.com.br/7AeUOqSAU7", 900],
+    "probiotica-3w": ["https://s.shopee.com.br/1qcy34lfCG", 900],
+    "probiotica-iso-pro": ["https://s.shopee.com.br/1gJXqjvuDi", 900],
+    "dux-concentrado": ["https://s.shopee.com.br/50Zzot0LIM", 900],
+    "dux-isolado": ["https://s.shopee.com.br/30ovRETcW5", 900],
+    "dux-hidrolisado": ["https://s.shopee.com.br/3qO2QkDeWT", 900],
+    "atlhetica-best-whey": ["https://s.shopee.com.br/AKbWAjIpP8", 900],
+    "atlhetica-best-whey-iso": ["https://s.shopee.com.br/6L5NPNgr6f", 900],
+    "new-millen-whey-100": ["https://s.shopee.com.br/3g4cEVd8Zc", 900],
+    "integralmedica-100-pure": ["https://s.shopee.com.br/3B8Ldbiy3o", 900],
+    "integralmedica-iso-triple-zero": ["https://s.shopee.com.br/1qcy3Ba6b9", 900],
+    "black-skull-whey-hd": ["https://s.shopee.com.br/4VdjE541XD", 900],
+    "essential-hi-whey": ["https://s.shopee.com.br/80DbOYTUP0", 375],
+    "essential-cacao-whey": ["https://s.shopee.com.br/6VOnbnv3rD", 420],
+    "adaptogen-tasty-iso": ["https://s.shopee.com.br/7fakzzXjwP", 912],
+    "adaptogen-tasty-whey-3w": ["https://s.shopee.com.br/20wOFaX7Es", 900],
+    "under-labz-crush": ["https://s.shopee.com.br/5VWGQ3niIt", 900],
+    "under-labz-iso-hydro": ["https://s.shopee.com.br/50Zzp92occ", 907]
   };
   Object.keys(SHOPEE).forEach(function (id) {
-    (window.AFILIADOS[id] = window.AFILIADOS[id] || []).push({ loja: "Shopee", link: SHOPEE[id][0], embalagem: SHOPEE[id][1], aPartir: true,
-      historico: [{ data: "2026-10-20", valor: SHOPEE[id][2] }] });
+    (window.AFILIADOS[id] = window.AFILIADOS[id] || []).push({ loja: "Shopee", link: SHOPEE[id][0], embalagem: SHOPEE[id][1], historico: [] });
   });
 })();

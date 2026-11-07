@@ -63,6 +63,7 @@
       var o = pegar(l.loja);
       if (l.url) o.url = l.url;
       if (l.embalagem) o.embalagem = l.embalagem;
+      if (l.aPartir) o.aPartir = true; // preço "a partir de" (pode ser de outra variação)
       juntarHist(o.historico, l.historico);
       if (l.valor && l.data) juntarHist(o.historico, [{ data: l.data, valor: l.valor }]);
     });
