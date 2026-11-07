@@ -46,7 +46,7 @@ window.AFILIADOS = {
   }],
   "max-100-whey": [{
     loja: "Mercado Livre", link: "https://meli.la/2ZvML4G", embalagem: 900,
-    url: "https://www.mercadolivre.com.br/100-whey-protein-concentrado-900g-max-titanium-sabor-chocolate/p/MLB18418075",
+    url: "https://www.mercadolivre.com.br/whey-100-max-titanium-whey-concentrado-900g-chocolate/p/MLB18488791",
     historico: [{ data: "2026-10-15", valor: 174.00 }, { data: "2026-10-20", valor: 174.00 }]
   }]
 };
