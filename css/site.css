@@ -404,6 +404,7 @@ a { color: var(--azul-esc); }
 .rodape { background: var(--marinho); color: #B9C7D6; }
 .rodape p { max-width: 1200px; margin: 0 auto; padding: 1.75rem 1.25rem; font-size: 0.9rem; }
 .rodape p + p { padding-top: 0; margin-top: -1rem; font-size: 0.8rem; }
+.rodape a { color: #FFFFFF; font-weight: 700; }
 
 /* ===== Bandeja de comparação ===== */
 .bandeja {
@@ -805,6 +806,9 @@ body.com-bandeja .rodape { padding-bottom: 5rem; }
 }
 .canal__botao:hover { background: #0C6B3A; }
 .canal__botao:focus-visible { outline: 3px solid var(--marinho); outline-offset: 2px; }
+.canal__botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.canal__botao--yt { background: #C4302B; }
+.canal__botao--yt:hover { background: #A32621; }
 
 /* ===== Responsivo ===== */
 @media (max-width: 1100px) {
