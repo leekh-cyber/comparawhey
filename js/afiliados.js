@@ -9,11 +9,8 @@
 // O link fica fixo aqui; a rotina diária só atualiza o preço (precos.json, campo "lojas").
 // historico: preços vistos na própria loja; o primeiro ponto veio do monitor_ml.py (15/10/2026).
 window.AFILIADOS = {
-  "new-millen-iso": [{
-    loja: "Mercado Livre", link: "https://meli.la/29KpC3D", embalagem: 900,
-    url: "https://www.mercadolivre.com.br/iso-whey-isolado-900g-new-millen-sabor-baunilha/p/MLB19797243",
-    historico: [{ data: "2026-10-15", valor: 149.00 }, { data: "2026-10-20", valor: 149.00 }]
-  }],
+  // new-millen-iso: sem Mercado Livre desde 03/12/2026 (Iso Whey 900g sem vendedor em nenhum sabor;
+  // o meli.la antigo, 29KpC3D, abria só o perfil). Voltar com link novo quando houver oferta.
   "vitafor-isofort": [{
     loja: "Mercado Livre", link: "https://meli.la/2K79Nih", embalagem: 900,
     url: "https://www.mercadolivre.com.br/whey-protein-isolado-isofort-chocolate-pote-900g-vitafor/p/MLB18625908",
@@ -63,9 +60,9 @@ window.AFILIADOS = {
     "max-iso-whey": ["https://meli.la/1AJEphq", "https://www.mercadolivre.com.br/whey-protein-900g-iso-whey-max-titanium-baunilha-proteina-isolada/p/MLB20609445", 900, 299.00],
     "black-skull-whey-hd": ["https://meli.la/1v6kQ6d", "https://www.mercadolivre.com.br/proteina-black-skull-whey-100-hd-em-po-sabor-cookies-and-cream-x-900g/p/MLB18995414", 900, 110.31],
     "dux-isolado": ["https://meli.la/1JW6Q2t", "https://www.mercadolivre.com.br/proteina-dux-nutrition-whey-protein-isolado-em-po-sabor-baunilha-x-900g/p/MLB18512109", 900, 309.70],
-    "dux-hidrolisado": ["https://meli.la/1NqPmwq", "https://www.mercadolivre.com.br/whey-protein-hydro-900g-dux-nutrition-sabor-baunilha/p/MLB79445822", 900, 342.92],
+    "dux-hidrolisado": ["https://meli.la/1NqPmwq", "https://www.mercadolivre.com.br/whey-protein-hydro-900g-dux-nutrition-sabor-baunilha/p/MLB19549763", 900, 342.92],
     "probiotica-3w": ["https://meli.la/14iJdme", "https://www.mercadolivre.com.br/whey-3w-concentrada-isolada-hidrolisada-900g-probiotica-sabor-chocolate/p/MLB58829714", 900, 199.89],
-    "probiotica-iso-pro": ["https://meli.la/1CzfCoB", "https://www.mercadolivre.com.br/whey-isolado-probiotica-iso-pro-whey-900g-sabor-baunilha-whey-protein/p/MLB30948212", 900, 261.00],
+    "probiotica-iso-pro": ["https://meli.la/2tfuhQm", "https://www.mercadolivre.com.br/whey-isolado-probiotica-iso-whey-900g-iso-pro-whey-proteina-isolada-em-po-sabor-chocolate/p/MLB58817889", 900, 261.00],
     "atlhetica-best-whey-iso": ["https://meli.la/2EvzZ9w", "https://www.mercadolivre.com.br/best-whey-iso-whey-protein-isolado-atlhetica-nutrition-900g-baunilha/p/MLB19561624", 900, 329.09],
     "vitafor-whey-fort-3w": ["https://meli.la/2wqXkQy", "https://www.mercadolivre.com.br/suplemento-alimentar-whey-fort-3w-sabor-frutas-vermelhas-900g-vitafor/p/MLB19772622", 900, 219.90],
     "new-millen-whey-100": ["https://meli.la/1ivo6uB", "https://www.mercadolivre.com.br/whey-protein-100-900g-concentrado-new-millen-sabor-doce-de-leite/p/MLB37037483", 900, 189.90],
@@ -74,7 +71,7 @@ window.AFILIADOS = {
     "essential-cacao-whey": ["https://meli.la/1BosyK2", "https://www.mercadolivre.com.br/cacao-whey-protein-isolado-e-hidrolisado-420g-essential-nutrition/p/MLB29712868", 420, 247.90],
     "essential-hi-whey": ["https://meli.la/2LFRYFb", "https://www.mercadolivre.com.br/hi-whey-375g-essential-nutrition-sabor-sem-sabor/p/MLB19548978", 375, 280.50],
     "integralmedica-nutri-whey": ["https://meli.la/1hhUZzc", "https://www.mercadolivre.com.br/nutri-whey-protein-baunilha-refil-900g-integral-medica/p/MLB18537209", 900, 153.90],
-    "under-labz-crush": ["https://meli.la/1f3c573", "https://www.mercadolivre.com.br/proteina-under-labz-whey-concentrado-crush-em-po-sabor-cookies-bear-x-900g/p/MLB58803320", 900, 135.00],
+    "under-labz-crush": ["https://meli.la/1f3c573", "https://www.mercadolivre.com.br/whey-protein-crush-alpine-900g-under-labz-cookie-milk-cream/p/MLB59184491", 900, 135.00],
     "under-labz-iso-hydro": ["https://meli.la/2Gvn2uL", "https://www.mercadolivre.com.br/iso-hydro-whey-crush-907g-milk-cream-under-labz-sabor-creme-de-leite/p/MLB38432507", 907, 264.99]
   };
   Object.keys(ML).forEach(function (id) {
