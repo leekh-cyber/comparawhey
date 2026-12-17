@@ -35,16 +35,18 @@
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": "Qual é o melhor whey protein?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do que você procura, mas três números ajudam a comparar qualquer whey: quanto do pó é proteína (proteína ÷ porção), quanta leucina vem em cada porção e quanto você paga por 100 g de proteína. O ranking \"Nota geral\" junta os três. Para objetivos específicos, use os atalhos da lista, como \"Gastar menos\" ou \"Hipertrofia\"."}},
     {"@type": "Question", "name": "Qual a diferença entre whey concentrado, isolado e hidrolisado?", "acceptedAnswer": {"@type": "Answer", "text": "O concentrado é o mais comum e o mais barato: tem um pouco mais de carboidrato, gordura e lactose. O isolado passa por mais filtragem, por isso tem mais proteína por porção e menos lactose. O hidrolisado tem a proteína quebrada em partes menores, o que acelera a digestão, e costuma ser o mais caro. Os blends (3W) misturam os três."}},
-    {"@type": "Question", "name": "Como saber se um whey é bom?", "acceptedAnswer": {"@type": "Answer", "text": "Divida a proteína pela porção que aparece no rótulo: de 0,70 para cima é bom, acima de 0,75 é muito bom. Confira também se a leucina passa de 2.000 mg por porção e se a lista de ingredientes não tem aminoácidos soltos (como glicina ou taurina), que podem inflar a proteína do rótulo. A calculadora do topo da página faz a conta com qualquer rótulo."}},
+    {"@type": "Question", "name": "Como saber se um whey é bom?", "acceptedAnswer": {"@type": "Answer", "text": "Divida a proteína pela porção que aparece no rótulo: de 0,70 para cima é bom, acima de 0,75 é muito bom. Confira também se a leucina passa de 2.000 mg por porção e se a lista de ingredientes não tem aminoácidos soltos (como glicina ou taurina), que podem inflar a proteína do rótulo. A calculadora desta página faz a conta com qualquer rótulo."}},
     {"@type": "Question", "name": "Whey ajuda quem usa Mounjaro ou Ozempic?", "acceptedAnswer": {"@type": "Answer", "text": "Remédios como Mounjaro (tirzepatida) e Ozempic (semaglutida) diminuem o apetite, e comendo pouco fica mais difícil chegar à proteína do dia. Por isso muita gente usa whey para completar a alimentação. Nesse caso vale preferir wheys com mais proteína em menos pó e poucas calorias (atalho \"Mounjaro / Ozempic\" na lista). A quantidade de proteína é o médico ou o nutricionista quem define."}},
     {"@type": "Question", "name": "Por que comparar pelo custo por 100 g de proteína?", "acceptedAnswer": {"@type": "Answer", "text": "Potes têm tamanhos e porções diferentes, e um whey mais barato pode ter bem menos proteína. Dividindo o preço pela proteína total do pote, você descobre quanto paga pela proteína de verdade, e não pelo pó."}},
     {"@type": "Question", "name": "Os preços são atualizados com que frequência?", "acceptedAnswer": {"@type": "Answer", "text": "Todo dia. Guardamos o histórico de cada loja para mostrar se o preço de hoje está abaixo ou acima do normal. Alguns links são de afiliado (Mercado Livre e Shopee): o Compara Whey pode ganhar uma comissão, sem custo extra para você, e isso não muda o ranking nem as notas."}}
   ]}
   </script>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://pnhspufnboxubpbwabrg.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=20261217a">
+  <link rel="stylesheet" href="/css/site.css?v=20261217b">
 </head>
 <body>
   <a class="pular" href="#ranking">Pular para o ranking</a>
@@ -127,13 +129,13 @@
         <h2 id="ranking-titulo">Os 5 melhores</h2>
         <p id="top-nota"></p>
       </div>
-      <div class="abas" role="tablist" aria-label="Escolha o ranking">
-        <button type="button" role="tab" class="aba" data-ranking="proteina" aria-selected="true" aria-controls="top5">Mais proteína</button>
-        <button type="button" role="tab" class="aba" data-ranking="custo" aria-selected="false" aria-controls="top5">Melhor custo-benefício</button>
-        <button type="button" role="tab" class="aba" data-ranking="leucina" aria-selected="false" aria-controls="top5">Mais leucina</button>
-        <button type="button" role="tab" class="aba" data-ranking="nota" aria-selected="false" aria-controls="top5">Nota geral</button>
+      <div class="abas" role="group" aria-label="Escolha o ranking">
+        <button type="button" class="aba" data-ranking="proteina" aria-pressed="true">Mais proteína</button>
+        <button type="button" class="aba" data-ranking="custo" aria-pressed="false">Melhor custo-benefício</button>
+        <button type="button" class="aba" data-ranking="leucina" aria-pressed="false">Mais leucina</button>
+        <button type="button" class="aba" data-ranking="nota" aria-pressed="false">Nota geral</button>
       </div>
-      <ol class="vitrine" id="top5" role="tabpanel"></ol>
+      <ol class="vitrine" id="top5"></ol>
     </section>
 
     <!-- No celular a calculadora vem para cá, depois do ranking (site.js) -->
@@ -239,10 +241,45 @@
               <th scope="col"><span class="sr">Ações</span></th>
             </tr>
           </thead>
-          <tbody id="lista-corpo"></tbody>
+          <tbody id="lista-corpo"><!--lista-->
+<tr><td class="c-nome"><span class="c-nome__marca">Growth Supplements</span><a class="c-nome__prod" href="/whey/growth-isolado.html">Whey Protein Isolado 90%</a></td><td>0,90 (27 g em 30 g)</td><td>2.838 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Vitafor</span><a class="c-nome__prod" href="/whey/vitafor-isofort.html">Isofort</a></td><td>0,90 (27 g em 30 g)</td><td>2.835 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Growth Supplements</span><a class="c-nome__prod" href="/whey/growth-hidrolisado.html">Whey Protein Hidrolisado</a></td><td>0,90 (27 g em 30 g)</td><td>2.730 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Essential Nutrition</span><a class="c-nome__prod" href="/whey/essential-hi-whey.html">H.I. Whey</a></td><td>0,88 (22 g em 25 g)</td><td>2.310 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Black Skull</span><a class="c-nome__prod" href="/whey/black-skull-whey-zero.html">Whey Zero</a></td><td>0,87 (20 g em 23 g)</td><td>2.100 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Integralmédica</span><a class="c-nome__prod" href="/whey/integralmedica-iso-triple-zero.html">Whey Isolado Iso Triple Zero</a></td><td>0,87 (26 g em 30 g)</td><td>2.730 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Max Titanium</span><a class="c-nome__prod" href="/whey/max-iso-whey.html">Iso Whey</a></td><td>0,87 (26 g em 30 g)</td><td>2.730 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Probiótica</span><a class="c-nome__prod" href="/whey/probiotica-iso-pro.html">Iso Pro Whey</a></td><td>0,87 (26 g em 30 g)</td><td>2.730 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Dux Nutrition</span><a class="c-nome__prod" href="/whey/dux-isolado.html">Whey Protein Isolado</a></td><td>0,86 (24 g em 28 g)</td><td>2.520 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">New Millen</span><a class="c-nome__prod" href="/whey/new-millen-iso.html">ISO Whey</a></td><td>0,83 (25 g em 30 g)</td><td>2.599 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Dux Nutrition</span><a class="c-nome__prod" href="/whey/dux-hidrolisado.html">Whey Protein Hydro</a></td><td>0,83 (25 g em 30 g)</td><td>2.625 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Atlhetica Nutrition</span><a class="c-nome__prod" href="/whey/atlhetica-best-whey-iso.html">Best Whey Iso</a></td><td>0,83 (20 g em 24 g)</td><td>2.130 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Adaptogen</span><a class="c-nome__prod" href="/whey/adaptogen-tasty-iso.html">Tasty Iso Whey</a></td><td>0,81 (25 g em 31 g)</td><td>2.600 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Growth Supplements</span><a class="c-nome__prod" href="/whey/growth-3w.html">3W Whey Protein</a></td><td>0,80 (24 g em 30 g)</td><td>2.520 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Optimum Nutrition</span><a class="c-nome__prod" href="/whey/on-gold-standard.html">100% Whey Gold Standard</a></td><td>0,79 (24 g em 30,4 g)</td><td>2.520 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Essential Nutrition</span><a class="c-nome__prod" href="/whey/essential-cacao-whey.html">Cacao Whey</a></td><td>0,79 (22 g em 28 g)</td><td>2.310 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Max Titanium</span><a class="c-nome__prod" href="/whey/max-top-whey-3w.html">Top Whey 3W Mais Performance</a></td><td>0,78 (31 g em 40 g)</td><td>3.255 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Under Labz</span><a class="c-nome__prod" href="/whey/under-labz-iso-hydro.html">Iso Hydro Whey Crush</a></td><td>0,78 (25 g em 32 g)</td><td>2.625 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Growth Supplements</span><a class="c-nome__prod" href="/whey/growth-concentrado.html">Whey Protein Concentrado 80%</a></td><td>0,77 (23 g em 30 g)</td><td>2.500 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Growth Supplements</span><a class="c-nome__prod" href="/whey/growth-zero-lactose.html">Whey Protein Zero Lactose</a></td><td>0,77 (23 g em 30 g)</td><td>2.415 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Vitafor</span><a class="c-nome__prod" href="/whey/vitafor-whey-fort-3w.html">Whey Fort 3W</a></td><td>0,77 (24 g em 31 g)</td><td>2.520 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Darkness</span><a class="c-nome__prod" href="/whey/darkness-dark-whey.html">Dark Whey 100%</a></td><td>0,75 (30 g em 40 g)</td><td>3.072 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Atlhetica Nutrition</span><a class="c-nome__prod" href="/whey/atlhetica-best-whey.html">Best Whey</a></td><td>0,71 (25 g em 35 g)</td><td>2.508 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Adaptogen</span><a class="c-nome__prod" href="/whey/adaptogen-tasty-whey-3w.html">Tasty Whey 3W</a></td><td>0,71 (24 g em 34 g)</td><td>2.520 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Integralmédica</span><a class="c-nome__prod" href="/whey/integralmedica-100-pure.html">Whey 100% Pure</a></td><td>0,70 (21 g em 30 g)</td><td>2.030 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Max Titanium</span><a class="c-nome__prod" href="/whey/max-100-whey.html">100% Whey</a></td><td>0,70 (21 g em 30 g)</td><td>2.119 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Probiótica</span><a class="c-nome__prod" href="/whey/probiotica-pure-whey.html">100% Pure Whey</a></td><td>0,70 (23 g em 33 g)</td><td>2.415 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Black Skull</span><a class="c-nome__prod" href="/whey/black-skull-whey-hd.html">Whey 100% HD</a></td><td>0,70 (21 g em 30 g)</td><td>2.210 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Probiótica</span><a class="c-nome__prod" href="/whey/probiotica-3w.html">3 Whey Protein</a></td><td>0,70 (23 g em 33 g)</td><td>2.415 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">New Millen</span><a class="c-nome__prod" href="/whey/new-millen-whey-100.html">Whey 100%</a></td><td>0,70 (21 g em 30 g)</td><td>2.205 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Dux Nutrition</span><a class="c-nome__prod" href="/whey/dux-concentrado.html">Whey Protein Concentrado</a></td><td>0,67 (20 g em 30 g)</td><td>2.500 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Under Labz</span><a class="c-nome__prod" href="/whey/under-labz-crush.html">100% Whey Crush</a></td><td>0,63 (19 g em 30 g)</td><td>1.995 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Growth Supplements</span><a class="c-nome__prod" href="/whey/growth-medium.html">Medium Whey</a></td><td>0,57 (17 g em 30 g)</td><td>1.785 mg</td><td></td><td></td><td></td></tr>
+<tr><td class="c-nome"><span class="c-nome__marca">Integralmédica</span><a class="c-nome__prod" href="/whey/integralmedica-nutri-whey.html">Nutri Whey Protein</a></td><td>0,25 (30 g em 120 g)</td><td>Não informada</td><td></td><td></td><td></td></tr>
+<!--/lista--></tbody>
         </table>
       </div>
-      <button type="button" class="lista-mais" id="lista-mais" hidden></button>
+      <button type="button" class="lista-mais" id="lista-mais" hidden>Mostrar mais</button>
 
       <div class="vazio" id="lista-vazia" hidden>
         <p>Esse whey ainda não está na lista. Pegue o pote e calcule com os valores do rótulo.</p>
@@ -273,7 +310,7 @@
         </div>
         <div>
           <h3>Preços e histórico</h3>
-          <p>O preço é o menor valor à vista que encontramos em uma loja, na data indicada, e é atualizado todo dia. Os selos "Caiu" e "Subiu" só comparam preços da mesma loja, e "Menor preço em 30 dias" exige pelo menos três coletas no período.</p>
+          <p>O preço é o menor valor à vista que encontramos em uma loja, na data indicada, e é atualizado todo dia. Com potes de tamanhos diferentes, vale o menor preço por grama. Os selos "Caiu", "Subiu" e "Menor preço em 30 dias" só comparam preços da mesma loja, e o último exige pelo menos três coletas e um preço 5% abaixo da média.</p>
         </div>
         <div>
           <h3>Tabela nutricional e dieta</h3>
@@ -305,7 +342,7 @@
         </details>
         <details>
           <summary>Como saber se um whey é bom?</summary>
-          <p>Divida a proteína pela porção que aparece no rótulo: de 0,70 para cima é bom, acima de 0,75 é muito bom. Confira também se a leucina passa de 2.000 mg por porção e se a lista de ingredientes não tem aminoácidos soltos (como glicina ou taurina), que podem inflar a proteína do rótulo. A calculadora do topo da página faz a conta com qualquer rótulo.</p>
+          <p>Divida a proteína pela porção que aparece no rótulo: de 0,70 para cima é bom, acima de 0,75 é muito bom. Confira também se a leucina passa de 2.000 mg por porção e se a lista de ingredientes não tem aminoácidos soltos (como glicina ou taurina), que podem inflar a proteína do rótulo. A calculadora desta página faz a conta com qualquer rótulo.</p>
         </details>
         <details>
           <summary>Whey ajuda quem usa Mounjaro ou Ozempic?</summary>
@@ -329,11 +366,11 @@
     <p class="rodape__redes">Siga o Compara Whey: <a href="https://whatsapp.com/channel/0029VbDV5CcFXUuRjYpGHM0j" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.youtube.com/@comparawhey" target="_blank" rel="noopener">YouTube</a></p>
   </footer>
 
-  <script src="/js/data.js?v=20261217a"></script>
-  <script src="/js/nutri.js?v=20261217a"></script>
-  <script src="/js/qualidade.js?v=20261217a"></script>
-  <script src="/js/afiliados.js?v=20261217a"></script>
-  <script src="/js/core.js?v=20261217a"></script>
-  <script src="/js/site.js?v=20261217a"></script>
+  <script src="/js/data.js?v=20261217b"></script>
+  <script src="/js/nutri.js?v=20261217b"></script>
+  <script src="/js/qualidade.js?v=20261217b"></script>
+  <script src="/js/afiliados.js?v=20261217b"></script>
+  <script src="/js/core.js?v=20261217b"></script>
+  <script src="/js/site.js?v=20261217b"></script>
 </body>
 </html>

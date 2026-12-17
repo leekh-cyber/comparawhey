@@ -60,7 +60,7 @@ window.CW.pronto.then(function () {
     var aval = el("a", "aval-link");
     aval.href = "#avaliacoes";
     aval.appendChild(CW.estrelas(r ? r.media : 0, r ? r.total : 0, true));
-    c.appendChild(aval);
+    if (CW.avaliacoes.noAr) c.appendChild(aval);
     var etq = el("div", "card__etiquetas");
     etq.appendChild(el("span", "card__tipo", w.tipo));
     var dieta = CW.chipsDieta(w);
@@ -92,7 +92,7 @@ window.CW.pronto.then(function () {
     remover.addEventListener("click", function () { lados[i] = null; salvarUrl(); render(); });
     linha.appendChild(trocar);
     linha.appendChild(remover);
-    acoes.appendChild(linha);
+    if (!PAGINA) acoes.appendChild(linha); // na página do whey, trocar ou remover não faz sentido
     c.appendChild(acoes);
     return c;
   }
@@ -728,7 +728,8 @@ window.CW.pronto.then(function () {
     var grade = document.getElementById("aval-grade");
     grade.textContent = "";
     var ativos = [[lados[0], "a"], [lados[1], "b"]].filter(function (p) { return p[0]; });
-    sec.hidden = ativos.length === 0;
+    sec.hidden = ativos.length === 0 || !CW.avaliacoes.noAr;
+    if (sec.hidden) return;
     grade.classList.toggle("aval-grade--uma", ativos.length === 1);
     ativos.forEach(function (p) { grade.appendChild(colunaAvaliacoes(p[0], p[1])); });
   }
@@ -761,10 +762,32 @@ window.CW.pronto.then(function () {
     });
   }
 
+  /* ===== Dados estruturados (só na página do whey) =====
+     Faixa de preço das lojas mostradas, para o Google. Nota dos visitantes só entra quando existe. */
+  function dadosEstruturados(w) {
+    var precos = (w.lojas || []).filter(function (l) { return l.valor && l.link && !l.aPartir && mesmoTam(l.embalagem, w.embalagem); })
+      .map(function (l) { return l.valor; });
+    var r = CW.avaliacoes.resumoDe(w.id);
+    if (!precos.length && !(r && r.total)) return;
+    var p = { "@context": "https://schema.org", "@type": "Product", name: w.marca + " " + w.nome,
+      brand: { "@type": "Brand", name: w.marca }, category: "Whey protein",
+      image: location.origin + "/img/produtos/" + w.id + ".webp", url: location.origin + linkWhey(w) };
+    if (precos.length) {
+      p.offers = { "@type": "AggregateOffer", priceCurrency: "BRL", offerCount: precos.length,
+        lowPrice: Math.min.apply(null, precos).toFixed(2), highPrice: Math.max.apply(null, precos).toFixed(2) };
+    }
+    if (r && r.total) p.aggregateRating = { "@type": "AggregateRating", ratingValue: r.media, reviewCount: r.total };
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(p);
+    document.head.appendChild(s);
+  }
+
   /* ===== Render geral ===== */
   function render() {
     var vs = document.getElementById("vs");
     vs.textContent = "";
+    vs.classList.toggle("vs--um", !lados[0] !== !lados[1]);
     vs.appendChild(cartaoLado(0));
     vs.appendChild(el("div", "vs__x", "VS"));
     vs.appendChild(cartaoLado(1));
@@ -791,7 +814,7 @@ window.CW.pronto.then(function () {
       titulo.textContent = um.marca + " " + um.nome;
       var nLojas = (um.lojas || []).filter(function (l) { return l.link; }).length;
       sub.textContent = "Proteína por porção, leucina, preço" + (nLojas > 1 ? " em " + nLojas + " lojas" : "") +
-        " e histórico. Para comparar, escolha outro whey no espaço ao lado.";
+        " e histórico. Para comparar, toque em \"Adicionar whey para comparar\".";
       resultado.hidden = false;
       renderDetalhes([um]);
       renderQualidade([um]);
@@ -809,7 +832,8 @@ window.CW.pronto.then(function () {
   var ancora = location.hash;
   salvarUrl();
   render();
-  if (ancora === "#avaliacoes") {
+  if (PAGINA) dadosEstruturados(porId(PAGINA));
+  if (ancora === "#avaliacoes" && CW.avaliacoes.noAr) {
     history.replaceState(null, "", location.pathname + location.search + ancora);
     setTimeout(function () { document.getElementById("avaliacoes").scrollIntoView({ behavior: "smooth" }); }, 500);
   }

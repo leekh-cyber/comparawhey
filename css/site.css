@@ -102,7 +102,7 @@ a { color: var(--azul-esc); }
 .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 800; max-width: 15ch; }
 .hero__sub { margin-top: 1rem; max-width: 46ch; font-size: 1.1rem; color: #fff; }
 .hero__sub strong { color: #fff; text-decoration: underline; text-decoration-color: var(--amarelo); text-decoration-thickness: 3px; text-underline-offset: 3px; } /* amarelo sobre azul não passa no contraste */
-.hero__publico { margin-top: 0.6rem; max-width: 50ch; font-size: 0.92rem; color: rgba(255, 255, 255, 0.92); }
+.hero__publico { margin-top: 0.6rem; max-width: 50ch; font-size: 0.92rem; color: #fff; }
 
 .escala {
   margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 34rem;
@@ -257,7 +257,7 @@ a { color: var(--azul-esc); }
   border: 1.5px solid var(--linha); background: var(--branco); color: var(--marinho);
 }
 .aba:hover { border-color: var(--azul); }
-.aba[aria-selected="true"] { background: var(--marinho); border-color: var(--marinho); color: #fff; }
+.aba[aria-pressed="true"] { background: var(--marinho); border-color: var(--marinho); color: #fff; }
 
 /* ===== Vitrine (Top 5) ===== */
 .vitrine {
@@ -521,6 +521,13 @@ body.com-bandeja .rodape { padding-bottom: 5rem; }
 .veredito { margin: 0.4rem 0 0; font-size: 0.8rem; font-weight: 600; color: var(--cinza); padding-left: 0.55rem; border-left: 3px solid var(--linha); }
 .veredito--bom { color: var(--mb); border-left-color: var(--verde); }
 .veredito--alto { color: var(--ruim); border-left-color: var(--ruim); }
+
+/* Resumo fixo da página de um whey (gerado por gerar_paginas_whey.py) */
+.vs:empty { min-height: 40rem; } /* guarda o lugar dos cartões enquanto os preços carregam */
+.resumo { background: var(--branco); border-radius: 16px; box-shadow: var(--sombra); padding: 1.1rem 1.25rem; margin-bottom: 1.5rem; }
+.resumo .vs-bloco__titulo { margin-bottom: 0.6rem; }
+.resumo p { max-width: 75ch; }
+.resumo p:last-child { margin-bottom: 0; }
 
 /* Comparações sugeridas na página de um whey */
 .sugestoes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
@@ -820,6 +827,7 @@ body.com-bandeja .rodape { padding-bottom: 5rem; }
   .criterios__grade { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
+  .topo { top: -3.6rem; } /* ao rolar, ficam só a busca e o menu: sobra mais tela */
   .topo__in { grid-template-columns: auto auto; gap: 0.75rem; padding: 0.7rem 1rem; }
   .topo__busca { grid-column: 1 / -1; grid-row: 2; max-width: none; }
   .topo__cmp { justify-self: end; padding: 0.45rem 0.85rem; font-size: 0.9rem; }
@@ -827,7 +835,7 @@ body.com-bandeja .rodape { padding-bottom: 5rem; }
   .hero, .bloco { padding-left: 1rem; padding-right: 1rem; }
   .hero { padding-bottom: 2.25rem; }
   .hero__atalho { display: inline-flex; }
-  .bloco, .rotulo { scroll-margin-top: 11rem; }
+  .bloco, .rotulo { scroll-margin-top: 7rem; }
   .faixa { padding: 0 1rem; }
   .vitrine {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
@@ -867,6 +875,19 @@ body.com-bandeja .rodape { padding-bottom: 5rem; }
   .vs .pote svg { width: 48px; }
   .vs .pote--foto img { height: 96px; }
   .vs .pote { min-height: 120px; }
+  /* um whey só: o cartão usa a tela toda e o convite para comparar vira um botão embaixo */
+  .vs--um { grid-template-columns: minmax(0, 1fr); }
+  .vs--um .vs__x { display: none; }
+  .vs--um .vs__lado { padding: 1.1rem; }
+  .vs--um .vs__nome { font-size: 1.2rem; }
+  .vs--um .pote { min-height: 150px; }
+  .vs--um .pote--foto img { height: 130px; }
+  .vs--um .vs__lado--vazio { min-height: 0; flex-direction: row; padding: 0.8rem; }
+  .vs--um .vs__mais { width: 2.2rem; height: 2.2rem; font-size: 1.4rem; }
+  .vs--um .lojas__item { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.6rem; }
+  .vs--um .lojas__nome { grid-column: auto; }
+  .vs--um .lojas__preco { justify-items: end; }
+  .vs--um .lojas__ir { min-height: 44px; min-width: 64px; }
   .porque { grid-template-columns: 1fr; }
   .aval-grade { grid-template-columns: 1fr; }
   .barra__valor { min-width: 0; font-size: 0.82rem; }

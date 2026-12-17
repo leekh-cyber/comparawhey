@@ -34,6 +34,11 @@
   var LOJA_RECENTE_DIAS = 7; // preço mais velho que isso não vira o preço de referência
   var PRECO_VALIDO_DIAS = 14; // preço mais velho que isso não é mostrado (a loja pode ter mudado o preço ou saído do ar)
 
+  // Página de busca/listagem não garante o produto: a loja com esse tipo de link não é mostrada
+  // (mesma regra do limpar_precos.py, no repositório de dados)
+  var LISTAGEM = /^https?:\/\/[^\/]+.*(\/(busca|buscar|search|pesquisa|nav|lista|categoria|s)([\/?]|$)|[?&](q|query|busca|search|termo|ft)=)/i;
+  function linkListagem(url) { return LISTAGEM.test(url || ""); }
+
   function ordenarHist(h) {
     return h.slice().sort(function (a, b) { return a.data < b.data ? -1 : 1; });
   }
@@ -59,7 +64,7 @@
     (w.historico || []).forEach(function (p) { if (p.loja) juntarHist(pegar(p.loja).historico, [p]); });
     // lojas da rotina diária
     (w.lojas || []).forEach(function (l) {
-      if (!l || !l.loja) return;
+      if (!l || !l.loja || linkListagem(l.url)) return;
       var o = pegar(l.loja);
       if (l.url) o.url = l.url;
       if (l.embalagem) o.embalagem = l.embalagem;
@@ -68,7 +73,7 @@
       if (l.valor && l.data) juntarHist(o.historico, [{ data: l.data, valor: l.valor }]);
     });
     // oferta atual
-    if (w.oferta && w.oferta.loja && w.oferta.valor) {
+    if (w.oferta && w.oferta.loja && w.oferta.valor && !linkListagem(w.oferta.url)) {
       var of = pegar(w.oferta.loja);
       if (w.oferta.url) of.url = w.oferta.url;
       if (w.oferta.afiliado) of.link = w.oferta.afiliado;
@@ -108,35 +113,32 @@
 
   function mesmoTamanho(a, b) { return Math.abs(a - b) <= 10; }
 
-  // A loja mais barata no mesmo tamanho de pote, com preço recente, vira o preço de referência
+  /* A loja com o menor preço por grama vira o preço de referência (os custos usam o tamanho do pote dela).
+     Vale o último preço de cada loja: se ela aumentou, o valor antigo não conta mais. Primeiro os preços
+     recentes; sem nenhum, os que ainda não venceram. */
   function ofertaDasLojas(w, lojas) {
     var hoje = hojeIso();
-    var validas = lojas.filter(function (l) {
-      return l.valor && l.data && !l.aPartir && mesmoTamanho(l.embalagem, w.embalagem) && diasEntre(l.data, hoje) <= LOJA_RECENTE_DIAS;
-    });
-    if (!validas.length) return w.oferta;
+    var comPreco = lojas.filter(function (l) { return l.valor && l.data && l.embalagem && !l.aPartir; });
+    var recentes = comPreco.filter(function (l) { return diasEntre(l.data, hoje) <= LOJA_RECENTE_DIAS; });
+    var validas = recentes.length ? recentes : comPreco;
+    if (!validas.length) {
+      var afil = lojas.filter(function (l) { return l.afiliado; })[0];
+      return { valor: null, loja: null, data: null, url: afil ? afil.link : "", afiliado: "" };
+    }
     var melhor = validas.reduce(function (a, b) {
-      if (b.valor < a.valor) return b;
-      if (b.valor === a.valor && b.afiliado && !a.afiliado) return b; // empate: link de afiliado
+      var pa = a.valor / a.embalagem, pb = b.valor / b.embalagem;
+      if (pb < pa) return b;
+      if (pb === pa && b.afiliado && !a.afiliado) return b; // empate: link de afiliado
       return a;
     });
-    var atual = w.oferta || {};
-    var atualRecente = atual.valor && atual.data && diasEntre(atual.data, hoje) <= LOJA_RECENTE_DIAS;
-    if (atualRecente && atual.valor < melhor.valor) return atual;
-    if (atualRecente && atual.valor === melhor.valor && atual.loja === melhor.loja && !melhor.afiliado) return atual;
     return { valor: melhor.valor, loja: melhor.loja, data: melhor.data, url: melhor.url || melhor.link,
-      afiliado: melhor.afiliado ? melhor.link : (atual.loja === melhor.loja ? atual.afiliado || "" : "") };
+      afiliado: melhor.link !== melhor.url ? melhor.link : "", embalagem: melhor.embalagem };
   }
 
   function enriquecer(w) {
     var lojas = montarLojas(w);
     var oferta = ofertaDasLojas(w, lojas);
-    // preço de referência vencido: o whey fica "sem preço verificado" e fora das contas de custo
-    if (oferta && oferta.data && diasEntre(oferta.data, hojeIso()) > PRECO_VALIDO_DIAS) {
-      var afil = lojas.filter(function (l) { return l.afiliado; })[0];
-      oferta = { valor: null, loja: null, data: null, url: afil ? afil.link : "", afiliado: "" };
-    }
-    w = Object.assign({}, w, { oferta: oferta });
+    w = Object.assign({}, w, { oferta: oferta, embalagem: oferta.embalagem || w.embalagem });
     var conc = concentracao(w.proteina, w.porcao);
     var preco = w.oferta && w.oferta.valor;
     var porcoes = w.embalagem / w.porcao;
@@ -161,7 +163,7 @@
     return Object.assign({}, w, {
       nutri: (window.NUTRI || {})[w.id] || {},
       qual: (window.QUALIDADE || {})[w.id] || {},
-      precoInfo: infoPreco(w),
+      precoInfo: infoPreco(w, lojas),
       conc: conc,
       classe: classificar(conc),
       porcoes: porcoes,
@@ -176,7 +178,8 @@
     });
   }
 
-  /* Histórico de preço: variação desde a coleta anterior, menor preço em 30 dias e idade do preço */
+  /* Histórico de preço da loja de referência: variação desde a coleta anterior, menor preço em 30 dias e idade.
+     Tudo na mesma loja: trocar de loja não é "preço subiu/caiu". */
   var DIA = 86400000;
   function hojeIso() {
     var d = new Date();
@@ -184,23 +187,34 @@
   }
   function diasEntre(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / DIA); }
 
-  function infoPreco(w) {
-    var h = (w.historico || []).slice().sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+  function infoPreco(w, lojas) {
     var info = { variacao: null, menor30: false, dias: null };
-    if (w.oferta && w.oferta.data) info.dias = Math.max(0, diasEntre(w.oferta.data, hojeIso()));
-    if (h.length >= 2) {
-      var pAnt = h[h.length - 2], pAtual = h[h.length - 1];
-      var ant = pAnt.valor, atual = pAtual.valor;
-      // Só compara pontos da mesma loja: troca de loja não é "preço subiu/caiu"
-      if (ant && pAnt.loja && pAnt.loja === pAtual.loja) info.variacao = (atual - ant) / ant;
-      var ultimo = h[h.length - 1].data;
-      var janela = h.filter(function (p) { return diasEntre(p.data, ultimo) <= 30; });
-      var valores = janela.map(function (p) { return p.valor; });
-      var min = Math.min.apply(null, valores), max = Math.max.apply(null, valores);
-      // Só vale com pelo menos 3 coletas na janela e quando o preço variou
-      info.menor30 = janela.length >= 3 && atual <= min && max > min;
-    }
+    if (!w.oferta || !w.oferta.valor || !w.oferta.data) return info;
+    info.dias = Math.max(0, diasEntre(w.oferta.data, hojeIso()));
+    var l = lojas.filter(function (x) { return x.loja === w.oferta.loja; })[0];
+    var antes = pontosAntes(l);
+    if (!antes.length) return info;
+    var ant = antes[antes.length - 1];
+    if (diasEntre(ant.data, l.data) <= LOJA_RECENTE_DIAS) info.variacao = (l.valor - ant.valor) / ant.valor;
+    // Menor da janela e pelo menos 5% abaixo da média (preço parado não é "menor preço")
+    var ref = mediaAntes(l);
+    info.menor30 = ref !== null && l.valor <= ref.min && l.valor <= ref.media * 0.95;
     return info;
+  }
+
+  // Preços da loja nos 30 dias antes do último
+  function pontosAntes(l) {
+    return ((l && l.data && l.historico) || []).filter(function (p) {
+      var d = diasEntre(p.data, l.data);
+      return d > 0 && d <= 30 && p.valor;
+    });
+  }
+  // Média e mínimo desses preços, ou null: precisa de pelo menos 3 coletas cobrindo 7 dias ou mais
+  function mediaAntes(l) {
+    var antes = pontosAntes(l);
+    if (antes.length < 3 || diasEntre(antes[0].data, l.data) < 7) return null;
+    var valores = antes.map(function (p) { return p.valor; });
+    return { media: valores.reduce(function (s, v) { return s + v; }, 0) / valores.length, min: Math.min.apply(null, valores) };
   }
 
   function fmt(n, casas) {
@@ -334,15 +348,9 @@
   function vereditoPreco(w) {
     if (!w.preco || !w.oferta) return null;
     var l = (w.lojas || []).filter(function (x) { return x.loja === w.oferta.loja && !x.aPartir; })[0];
-    if (!l || !l.historico || !l.data) return null;
-    var antes = l.historico.filter(function (p) {
-      var d = diasEntre(p.data, l.data);
-      return d > 0 && d <= 30 && p.valor;
-    });
-    if (antes.length < 3) return null;
-    var datas = antes.map(function (p) { return p.data; }).sort();
-    if (diasEntre(datas[0], l.data) < 7) return null;
-    var media = antes.reduce(function (s, p) { return s + p.valor; }, 0) / antes.length;
+    var ref = mediaAntes(l);
+    if (!ref) return null;
+    var media = ref.media;
     var dif = w.preco - media, pct = dif / media;
     if (pct <= -0.05) return el("p", "veredito veredito--bom", "Abaixo do normal: " + fmtR(-dif) + " a menos que a média dos últimos 30 dias " + naLoja(l.loja) + ".");
     if (pct >= 0.05) return el("p", "veredito veredito--alto", "Acima do normal: " + fmtR(dif) + " a mais que a média dos últimos 30 dias " + naLoja(l.loja) + ". Vale olhar as outras lojas.");
@@ -354,8 +362,11 @@
     return fmt(Math.floor(w.porcoes), 0) + " porções (" + fmtPeso(w.embalagem) + ")";
   }
 
-  // "no Mercado Livre", "na Droga Raia"
-  function naLoja(nome) { return (/^Mercado Livre/.test(nome) ? "no " : "na ") + nome; }
+  // "no Mercado Livre", "na Droga Raia", "nas Casas Bahia"
+  function naLoja(nome) {
+    if (/^(Casas|Drogarias|Lojas) /.test(nome)) return "nas " + nome;
+    return (/^(Mercado|Magazine|Preço|Extra$|Carrefour|Hiper|Submarino)/.test(nome) ? "no " : "na ") + nome;
+  }
 
   // "30 porções (900 g) na Loja, atualizado ontem" (sem vírgula sobrando quando falta a data)
   function textoOferta(w) {
@@ -401,7 +412,7 @@
     if (!w.link) {
       return el("span", "loja loja--sem", "Link em breve");
     }
-    var a = el("a", "loja", texto || (w.oferta.loja ? "Ver na " + w.oferta.loja : "Ver na loja"));
+    var a = el("a", "loja", texto || (w.oferta.loja ? "Ver " + naLoja(w.oferta.loja) : "Ver na loja"));
     a.href = w.link;
     a.target = "_blank";
     a.rel = "sponsored nofollow noopener";
@@ -646,6 +657,8 @@
   }
 
   var avaliacoes = {
+    // false quando o banco não respondeu: o site esconde os convites e a seção de avaliações
+    noAr: true,
     TAGS: TAGS,
     tagsAtivas: function () { return tagsAtivas; },
     resumoDe: function (id) { return resumo[id] || null; },
@@ -704,14 +717,14 @@
     }), 4000
   ).then(aplicarPrecos).catch(function () { /* mantém os preços embutidos */ });
 
-  var notasVisitantes = comLimite(carregarResumo(), 3000).catch(function () { /* site funciona sem avaliações */ });
+  var notasVisitantes = comLimite(carregarResumo(), 2000).catch(function () { avaliacoes.noAr = false; });
 
   var CUPONS_URL = "https://raw.githubusercontent.com/leekh-cyber/compara-whey-dados/main/cupons.json";
   var cupons = comLimite(
     fetch(CUPONS_URL, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
-    }), 3000
+    }), 2000
   ).then(function (json) {
     var idade = json.atualizado ? (Date.now() - new Date(json.atualizado).getTime()) / 864e5 : Infinity;
     if (idade <= CUPONS_VALIDADE_DIAS && Array.isArray(json.cupons)) window.CW.cupons = json.cupons;

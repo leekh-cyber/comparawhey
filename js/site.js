@@ -15,6 +15,7 @@ window.CW.pronto.then(function () {
 
   // Estrelas dos visitantes, com link para ler e escrever avaliações na página do whey
   function linkAvaliacoes(w) {
+    if (!CW.avaliacoes.noAr) return document.createDocumentFragment();
     var r = CW.avaliacoes.resumoDe(w.id);
     var a = el("a", "aval-link");
     a.href = "/whey/" + w.id + ".html#avaliacoes";
@@ -134,7 +135,7 @@ window.CW.pronto.then(function () {
     var abas = document.querySelectorAll("[data-ranking]");
     abas.forEach(function (aba) {
       aba.addEventListener("click", function () {
-        abas.forEach(function (a) { a.setAttribute("aria-selected", a === aba ? "true" : "false"); });
+        abas.forEach(function (a) { a.setAttribute("aria-pressed", a === aba ? "true" : "false"); });
         renderTop(aba.getAttribute("data-ranking"));
       });
     });
