@@ -56,7 +56,7 @@ window.AFILIADOS = {
     "growth-zero-lactose": ["https://meli.la/2kbVhEh", "https://www.mercadolivre.com.br/whey-protein-concentrado-zero-lactose-1kg-growth-supplements-morango/p/MLB74916619", 1000, 261.64],
     "growth-medium": ["https://meli.la/2JT9ptj", "https://www.mercadolivre.com.br/whey-protein-medium-1kg-growth-supplementos-chocolate/p/MLB23982703", 1000, 159.90],
     "integralmedica-iso-triple-zero": ["https://meli.la/2GJAurW", "https://www.mercadolivre.com.br/integralmedica-iso-triple-zero-whey-protein-isolado-sabor-baunilha-suplemento-alimentar-proteico-pote-900g/p/MLB13088510", 900, 311.28],
-    "max-top-whey-3w": ["https://meli.la/2QC6jGK", "https://www.mercadolivre.com.br/top-whey-protein-3w-900g-whey-concetrado-max-titanium-sabor-chocolate/p/MLB40760753", 900, 229.00],
+    "max-top-whey-3w": ["https://meli.la/2QC6jGK", "https://www.mercadolivre.com.br/top-whey-3w-mais-performance-max-titanium-chocolate-900gr/p/MLB62263315", 900, 229.00],
     "max-iso-whey": ["https://meli.la/1AJEphq", "https://www.mercadolivre.com.br/whey-protein-900g-iso-whey-max-titanium-baunilha-proteina-isolada/p/MLB20609445", 900, 299.00],
     "black-skull-whey-hd": ["https://meli.la/1v6kQ6d", "https://www.mercadolivre.com.br/proteina-black-skull-whey-100-hd-em-po-sabor-cookies-and-cream-x-900g/p/MLB18995414", 900, 110.31],
     "dux-isolado": ["https://meli.la/1JW6Q2t", "https://www.mercadolivre.com.br/proteina-dux-nutrition-whey-protein-isolado-em-po-sabor-baunilha-x-900g/p/MLB18512109", 900, 309.70],
@@ -70,9 +70,10 @@ window.AFILIADOS = {
     "adaptogen-tasty-iso": ["https://meli.la/2T8sPDa", "https://www.mercadolivre.com.br/tasty-iso-proteina-isolada-hidrolisada-adaptogen-900g-whey-sabor-doce-de-leite/p/MLB51911002", 900, 348.00],
     "essential-cacao-whey": ["https://meli.la/1BosyK2", "https://www.mercadolivre.com.br/cacao-whey-protein-isolado-e-hidrolisado-420g-essential-nutrition/p/MLB29712868", 420, 247.90],
     "essential-hi-whey": ["https://meli.la/2LFRYFb", "https://www.mercadolivre.com.br/hi-whey-375g-essential-nutrition-sabor-sem-sabor/p/MLB19548978", 375, 280.50],
-    "integralmedica-nutri-whey": ["https://meli.la/1hhUZzc", "https://www.mercadolivre.com.br/nutri-whey-protein-baunilha-refil-900g-integral-medica/p/MLB18537209", 900, 153.90],
+    // integralmedica-nutri-whey: sem Mercado Livre desde 17/12/2026 (pote de 900 g sem vendedor;
+    // o meli.la antigo era 1hhUZzc). Voltar com link novo quando houver oferta.
     "under-labz-crush": ["https://meli.la/1f3c573", "https://www.mercadolivre.com.br/whey-protein-crush-alpine-900g-under-labz-cookie-milk-cream/p/MLB59184491", 900, 135.00],
-    "under-labz-iso-hydro": ["https://meli.la/2Gvn2uL", "https://www.mercadolivre.com.br/iso-hydro-whey-crush-907g-milk-cream-under-labz-sabor-creme-de-leite/p/MLB38432507", 907, 264.99]
+    "under-labz-iso-hydro": ["https://meli.la/32ZUtgA", "https://www.mercadolivre.com.br/iso-hydro-whey-crush-907g-doce-de-leite-under-labz/p/MLB38482117", 907, 264.99]
   };
   Object.keys(ML).forEach(function (id) {
     var m = ML[id];
