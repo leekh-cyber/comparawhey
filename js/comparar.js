@@ -46,7 +46,7 @@ window.CW.pronto.then(function () {
     topo.appendChild(CW.selo(w.classe));
     topo.appendChild(CW.nota(w.notas.geral, true));
     c.appendChild(topo);
-    c.appendChild(CW.pote(w));
+    c.appendChild(CW.pote(w, true));
     c.appendChild(el("span", "card__marca", w.marca));
     var h = el("h2", "vs__nome");
     if (PAGINA === w.id) h.textContent = w.nome;

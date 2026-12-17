@@ -286,7 +286,7 @@
     "max-iso-whey", "black-skull-whey-hd", "dux-isolado", "dux-hidrolisado", "probiotica-3w", "probiotica-iso-pro",
     "atlhetica-best-whey-iso", "vitafor-whey-fort-3w", "new-millen-whey-100", "adaptogen-tasty-whey-3w", "essential-cacao-whey"];
   var CORES_TIPO = { "Isolado": "#0B8BD6", "Hidrolisado": "#6B4FD8", "Concentrado": "#0B2540", "Blend": "#E8590C" };
-  function pote(w) {
+  function pote(w, urgente) {
     var cor = CORES_TIPO[w.tipo] || "#0B2540";
     var iniciais = w.marca.split(/\s+/).filter(function (p) { return p.length > 2; })
       .slice(0, 2).map(function (p) { return p[0]; }).join("").toUpperCase() || w.marca.slice(0, 2).toUpperCase();
@@ -302,7 +302,7 @@
     if (FOTOS.indexOf(w.id) >= 0) {
       var img = new Image();
       img.alt = "";
-      img.loading = "lazy";
+      if (urgente) img.fetchPriority = "high"; else img.loading = "lazy"; // foto principal: sem esperar
       img.decoding = "async";
       img.width = 160; img.height = 160;
       img.src = "/img/produtos/" + w.id + ".webp";
